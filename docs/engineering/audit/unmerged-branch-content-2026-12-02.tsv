@@ -1,0 +1,28 @@
+branch	commits_not_in_refs	unmatched_patches	merge_commits	class	unmatched_subjects
+origin/claude/docs-0.3-handoff	12	12	0	unique-work	docs(render): pin both sides of tangent comparison; docs(render): reconcile MikkTSpace handoff and remove bytecode; docs: handoff records green CI for #59; docs: handoff lists #59 (sorted alpha blending) and the MikkTSpace app
+origin/claude/external-asset-notes	1	1	0	unique-work	docs: external CC0 asset access check, two importer test picks, and a 
+origin/claude/integration-0.3-candidate	1	1	1	unique-work	Exercise the complete post-M2 renderer and saved-scene regressions
+origin/claude/integration-0.3-dryrun	3	2	12	unique-work	mikktspace wrapper: transactional vertex splitting, validated and sani; gfx_assets: generate_tangents_mikktspace with the pinned reference Mik
+origin/claude/integration-0.3-pbr	1	1	2	unique-work	tests: combined 0.3 renderer end to end (five textures, PBR, normal ma
+origin/claude/mikktspace-tangents	2	2	1	unique-work	mikktspace wrapper: transactional vertex splitting, validated and sani; gfx_assets: generate_tangents_mikktspace with the pinned reference Mik
+origin/claude/native-scene-integration	0	0	5	contained-by-refs	
+origin/claude/perf-course-bench	5	5	4	unique-work	Reserve the benchmark's timing zones so fixed-step recording cannot al; Make timing scopes non-throwing and key the verdict to delivered frame; Add saige_course_bench: deterministic course replay with chunk streami; Name the FPS derived from CPU time cpu_average_fps
+origin/claude/perf-instrumentation	5	5	0	unique-work	Reject zero and negative presentation intervals (Core re-review of #68; Validate the report budget, separate presentation intervals from obser; Make timing scopes non-throwing and key the verdict to delivered frame; Name the FPS derived from CPU time cpu_average_fps
+origin/claude/release-0.2.0-rc.1-prep	1	1	0	unique-work	docs: SAIGE 0.2.0 release candidate 1 notes (draft, unpublished)
+origin/claude/render-0.2	3	0	0	superseded-by-equivalent-patches	
+origin/claude/render-0.2-scene	8	8	3	unique-work	gfx_scene: narrow indices explicitly so MSVC /WX builds (C4244); tests: baseline measurements for decode, mips, staging and per-instanc; Name the scene test so the Windows software-Vulkan lane selects it; tests: probe whether the validation layer detects shader-read hazards,
+origin/claude/showcase-01	12	12	9	unique-work	Showcase 01: carry the Core-review fixes (#67-#71, #73, #74); render t; Validate the report budget, separate presentation intervals from obser; docs: Showcase 01 ramp plaza and the engine changes behind it; Showcase 01: ramp plaza (25 degree ramp, 1.4 m platform, 54 degree chu
+origin/claude/showcase-01-captures	2	2	0	unique-work	Showcase 01 captures: ramp plaza (triangle collision), updated video a; Showcase 01 captures (software Vulkan, lavapipe)
+origin/claude/showcase-03-world	1	0	0	superseded-by-equivalent-patches	
+origin/claude/vulkan-1.4-pbr-evaluation	1	1	0	unique-work	docs: Vulkan 1.4 adoption and next PBR milestone evaluation (proposal)
+origin/claude/windows-vulkan-ci	6	6	1	unique-work	ci(windows-vulkan): run Core's saige_desktop acceptance mode on the so; test(win32): assert the captured window shows the rendered cube, not j; ci(windows-vulkan): put MSYS2 runtime first for the test step; pin the; ci: Windows Vulkan verification on a hosted runner (software ICD, vali
+origin/core/diagnose-msvc-debug-02	1	1	2	unique-work	Isolate the stalled Windows Debug test with a bounded run
+origin/core/review-03-foundations	0	0	2	contained-by-refs	
+origin/core/review-03-material-baseline	0	0	1	contained-by-refs	
+origin/core/validate-03-post-m2	1	1	1	unique-work	Exercise the complete post-M2 renderer and saved-scene regressions
+origin/core/validate-03-renderer	4	4	8	unique-work	Exercise the material staging and saved-scene fixtures in their intend; Verify saved project transparency and combined graphics acceptance; mikktspace wrapper: transactional vertex splitting, validated and sani; gfx_assets: generate_tangents_mikktspace with the pinned reference Mik
+origin/core/validate-29-31	0	0	1	contained-by-refs	
+origin/core/validate-32-current-main	0	0	1	contained-by-refs	
+origin/core/validate-33-current-main	0	0	1	contained-by-refs	
+origin/core/validate-33-fadea9b	0	0	1	contained-by-refs	
+origin/release/0.1.0-preview.1	1	1	0	unique-work	Publish preview 1 from verified main artifacts

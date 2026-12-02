@@ -1,5 +1,41 @@
 # Backlog (dependency-ordered; top of each group first)
 
+## Ranked backlog — the single list (owner directive 7209812710; updated 2026-12-02)
+
+Order: P0 correctness and integration, then the foundations the rest depends on, then P1 realism, P2 advanced fidelity, P3 scale.
+Everything below this section is the detailed record per area; when the two disagree, this list wins. Software Vulkan results are
+correctness evidence only; no item here is "done" for performance or physical GPUs without a physical-GPU run (#9).
+
+**Waiting on the owner (nothing in the engineering order depends on them)**
+- Review of `claude/integration-unified-candidate` as the integration baseline (audit section 7.5); merging to `main` is the owner's.
+- A Windows lavapipe CI lane (`claude/windows-vulkan-ci`) needs a third-party Mesa binary; approve or decline the dependency.
+- Releases (`release/0.1.0-preview.1`, `0.2.0-rc.1` notes), permanent Jolt adoption, any spend or new infrastructure.
+
+**P0 — correctness and integration**
+1. SSR validation (task #122): director findings A1–A4 and the pan/cut gate measured at 34.74 dB against its 35 dB threshold; then a gate on real renders, not only the independent harness.
+2. Audit items still open (audit section 5): acceptance criteria of the 12 open issues against the code, a module-by-module inventory with its tests and last CI result, mutation coverage of modules older than this session, the defect-register rows not yet mapped.
+3. Showcase 04 defect register, remaining P0 rows (lane graph and crosswalks, curb transitions, stair headroom and railings, interior reachability, winding, unidentified black props, mesh-level overlap) — in the engine and validators; the film stays as delivered.
+
+**Foundations (the P1 work below depends on these)**
+4. Clustered local-light assignment on the compute/indirect RHI, checked against the forward-loop oracle that ships on `claude/fidelity-dev`.
+5. FrameView and per-pixel velocity (prerequisite of TAA, motion blur and reprojection-based SSR).
+6. World Simulation 010 wired into the runtime (persistence, economy, NPC state on the live navigation and traffic); World Editor follow-ups: the validator bridge contract and material persistence in the project file.
+7. Course benchmark on the capsule controller (replaces the superseded `character_motor` bench; task #11).
+8. Asset library: Request 001 deliveries through the hardened acquisition tooling, licence and dependency checks per asset (never blocks engine work).
+
+**P1 — foundational realism**
+9. Lighting: headlights, brake and emergency lights, streetlights and interiors on the clustered path; shadow-cascade stability (diagnostic overlay and a consecutive-frame test first); exposure continuity; contact shadows.
+10. Glass and reflections: alpha-blended glass with IBL, then SSR once item 1 passes.
+11. Characters: foot slide and contact measured on the film's clips, foot placement wired, stepping turns, stairs, ragdoll recovery (tasks #81, #89, #95).
+12. Vehicles: wheel, steering and suspension sync against the physics body, tire contact, weight transfer, vehicle-vehicle contact.
+13. Runtime audio over miniaudio (task #94), physical interactions (task #97), camera collision and framing as engine capabilities.
+
+**P2 — advanced fidelity**
+14. Global illumination per the GI evaluation; vegetation with wind; weather; water (boats, wakes, foam, swimming; task #98); destruction of authored meshes; volumetrics.
+
+**P3 — scale**
+15. GPU-driven culling and instancing in the scene path, streaming budgets and persistent entity ids (task #99), geometry and texture LOD, population density — measured on a physical GPU.
+
 ## Post-Showcase-04 correction and advancement program (owner directive, 2026-11-26)
 
 Showcase 04 is finished and is never remade; the next generation of the engine is what changes. Defects and their evidence: `docs/showcase/04-defect-register.md`. Order: P0 correctness, P1 foundational realism, P2 advanced fidelity, P3 scalability. Nothing here replaces the sections below; each item is also tracked in them.

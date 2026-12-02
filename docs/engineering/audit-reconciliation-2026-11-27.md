@@ -1,4 +1,4 @@
-# Audit reconciliation (first pass, 2026-11-27) — INCOMPLETE
+# Audit reconciliation (first pass 2026-11-27; content pass and candidate 2026-12-02)
 
 Requested by the director comment 7207163196 on #43. This document reconciles the director's backlog priorities against `docs/engineering/backlog.md`, the Showcase 04 defect register (`docs/showcase/04-defect-register.md` on `claude/s04-quality` at `5d90353885ab40fc1bd7c6f3e8aea4d64256bcda`; it is not on this branch) and the repository's branches, PRs, issues and skipped tests.
 
@@ -106,3 +106,60 @@ Reproduce: `git fetch origin && git ls-remote --heads origin`; per branch `git r
 2. Enumerate skips on all lanes and add a CI assertion that the skip set equals an allowed list.
 3. Update `backlog.md` from this document.
 4. Then return to P1 engineering in dependency order (clustered local lights, FrameView and velocity, then glass and reflections).
+
+## 7. Content pass and unified candidate (2026-12-02)
+
+This section closes items 1, 2 and 5 of section 5 and steps 1 to 3 of section 6. Items 3, 4, 6, 7 and 8 of section 5 remain open and are in the backlog.
+
+### 7.1 The 32 branches, by content
+
+Method: for each branch, the commits not in any other ref, then `git patch-id --stable` against the integration line, then for every
+file the branch adds or changes whether that file exists in the candidate and whether the branch's copy is an older state of it
+(`audit/unmerged-branch-content-2026-12-02.tsv`). Result:
+
+| Disposition | Branches |
+| --- | --- |
+| Contained in another ref (only merge commits are unique) | 7 |
+| Superseded by an equivalent patch (`render-0.2`, `showcase-03-world`) | 2 |
+| `claude/production-infrastructure` (divergent lineage) | Superseded: every file exists on the integration line except 4 committed `__pycache__` files (junk); its 106 distinct lines in 11 files are older states (Vulkan headers 1.3.296 against the pinned 1.4.363, the earlier MASK shadow rule, the old PostTargets), and its catalog has 117 records against 156. |
+| `batch/7-engine-systems` | Its one extra commit (`ba1957e`) is present in content. |
+| Unmatched patches but nothing missing (older versions of files that are newer on the line) | 10 |
+| Integrated into the candidate on 2026-12-02 | `mikktspace-tangents` (PR #58), `docs-0.3-handoff` (PR #56), the combined PBR test of `integration-0.3-pbr`/`showcase-01` (PR #54/#72), the perf test and document of `perf-instrumentation` (PR #68) |
+| Not integrated, recorded in the backlog | see 7.3 |
+
+A correction found on the way: `claude/showcase-01` carries an older `perf.hpp` (without the #68 re-review check that rejects zero and
+negative presentation intervals) and an older `perf_test.cpp`. The integration line had the reviewed header; the reviewed test came from
+`claude/perf-instrumentation`. A mutation check confirms the test now fails against the older header.
+
+### 7.2 The 59 open PRs against the candidate
+
+`audit/open-prs-vs-candidate-2026-12-02.tsv`. 50 PR heads are ancestors of the candidate. Of the 9 that are not: #113 (batch 7; its
+commit is present in content), #93, #97, #99 and #94 (each commit is on the line under the same subject, restacked with conflict
+resolution so the patch ids differ), #34 (older states only), #54 and #72 (their one missing test is now integrated), #68 (its test and
+document are now integrated). No open PR holds work that the candidate lacks, apart from the items in 7.3.
+
+### 7.3 Residual work outside the candidate, and why it stays out
+
+| Item | Source | Disposition |
+| --- | --- | --- |
+| Windows lavapipe CI lane (`windows-vulkan.yml`) | `claude/windows-vulkan-ci` | Would run the 7 Vulkan suites the hosted Windows lane skips, but downloads a third-party Mesa build (pal1000/mesa-dist-win, hash pinned on first use). A new binary dependency in CI: owner decision. The branch also commits six golden-failure `.ppm` files that must not be taken. |
+| `saige_course_bench` and `character_motor` | `claude/perf-course-bench` | Built on Core's box-collision `character_motor` prototype, superseded by `capsule_character`. Port the bench to the capsule controller (backlog E2) rather than revive the prototype. |
+| Showcase 01 workflow and page | `claude/showcase-01` | Showcase 01 is delivered; its workflow builds a historical capture. Not taken. |
+| `fetch_sample_assets.py` and its notes | `claude/external-asset-notes` | Superseded by the hardened `tools/production/saige_assets` (host allow-lists, size and MD5 checks, safe extraction). |
+| Vulkan 1.4 and PBR evaluation note | `claude/vulkan-1.4-pbr-evaluation` | Historical; the 1.4.363 pin it recommended is in place. |
+| Release notes and `publish-preview.yml` | `release/0.1.0-preview.1`, `claude/release-0.2.0-rc.1-prep` | Releases are the owner's. |
+
+### 7.4 Skips per lane
+
+Recorded from the green run 45952592976, extended from run 45958235807 and enforced in CI by `tools/ci/check_skips.py` against
+`tools/ci/allowed_skips.json`: a skip that is not on the lane's list, with its reason, fails the lane. The first enforced run caught
+`alive_prop_orientation` (all lanes) and `alive_visual` (Windows), added by the Showcase 04 merge; both are covered by required steps
+of the lavapipe lane and are now listed with that reason. Physics Jolt and Audio workflows have no skips of their own.
+
+### 7.5 The unified candidate
+
+`claude/integration-unified-candidate`: `claude/gemini-transfer` (which contains `claude/fidelity-dev`), merged with `claude/s04-quality`
+(clean) and `claude/ssr-validation` (one conflict in `graphics.yml`, resolved by keeping the SSR count assertion ahead of the Showcase 04
+CTest invocation and all Showcase 04 visual steps), then the integrations in 7.1 and the skip check. Local evidence: the lavapipe
+configuration builds and passes 220 of 220 CTest tests on Mesa llvmpipe (software Vulkan: correctness only, not GPU or performance
+evidence). Hosted results are recorded in the checkpoint on #43. It is a candidate for owner review; nothing here merges to `main`.

@@ -118,7 +118,7 @@ endif()
 
 include(CTest)
 if(BUILD_TESTING)
-    foreach(suite IN ITEMS world runtime scene_hierarchy asset_id free_camera capsule_sweep capsule_triangle capsule_character capsule_slopes character_course static_collision oriented_box wheel_contact vehicle vehicle_surface character_surface character_drive contact_response character_crouch vehicle_handling vehicle_powertrain vehicle_drivetrain vehicle_damage water audio_model audio navigation large_world npc_simulation crowd_avoidance traffic_simulation multi_floor_nav persistent_world npc_psychology social_simulation local_economy world_sim_regression)
+    foreach(suite IN ITEMS world runtime scene_hierarchy asset_id free_camera capsule_sweep capsule_triangle capsule_character capsule_slopes character_course static_collision oriented_box wheel_contact vehicle vehicle_surface character_surface character_drive contact_response character_crouch vehicle_handling vehicle_powertrain vehicle_drivetrain vehicle_damage water audio_model audio navigation large_world npc_simulation crowd_avoidance traffic_simulation multi_floor_nav persistent_world npc_psychology social_simulation local_economy world_sim_regression perf)
         add_executable(${suite}_test tests/${suite}_test.cpp)
         target_link_libraries(${suite}_test PRIVATE saige_core)
         add_test(NAME ${suite} COMMAND ${suite}_test)
